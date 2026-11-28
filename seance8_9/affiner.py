@@ -28,7 +28,7 @@ config = LoraConfig(
     r=RANG,
     lora_alpha=ALPHA,
     lora_dropout=DROPOUT,
-    target_modules=["q_proj", "v_proj"],
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
     task_type="CAUSAL_LM",
 )
 moteur = get_peft_model(moteur, config)
