@@ -1,4 +1,5 @@
 import json
+import math
 import random
 import sys
 
@@ -8,12 +9,29 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 MOTEUR, SORTIE = sys.argv[1], sys.argv[2]
 
+# ---- réglages ----
+RANG = 16
+ALPHA = 32            # 2 x RANG
+DROPOUT = 0.05
+EPOQUES = 3
+LR = 2e-4
+ACCUMULATION = 4      # 4 paires par pas d'Adam
+FICHIERS = ["paires.json"]
+
 tokeniseur = AutoTokenizer.from_pretrained(MOTEUR)
 moteur = AutoModelForCausalLM.from_pretrained(MOTEUR, torch_dtype=torch.bfloat16, device_map="cuda")
+moteur.config.use_cache = False
 moteur.gradient_checkpointing_enable()
 moteur.enable_input_require_grads()
 
-moteur = get_peft_model(moteur, LoraConfig(r=8, target_modules=["q_proj", "v_proj"], task_type="CAUSAL_LM"))
+config = LoraConfig(
+    r=RANG,
+    lora_alpha=ALPHA,
+    lora_dropout=DROPOUT,
+    target_modules=["q_proj", "v_proj", "o_proj"],
+    task_type="CAUSAL_LM",
+)
+moteur = get_peft_model(moteur, config)
 entraines = [p for p in moteur.parameters() if p.requires_grad]
 for p in entraines:
     p.data = p.data.float()
@@ -29,19 +47,40 @@ def exemple(paire):
     return torch.tensor([ids]).cuda(), torch.tensor([cibles]).cuda()
 
 
-paires = json.load(open("paires.json", encoding="utf-8"))
-adam = torch.optim.AdamW(entraines, lr=2e-4)
+paires = []
+for fichier in FICHIERS:
+    paires += json.load(open(fichier, encoding="utf-8"))
+print("paires", len(paires))
+
+pas_total = EPOQUES * math.ceil(len(paires) / ACCUMULATION)
+pas_chauffe = max(1, int(0.05 * pas_total))
+
+
+def facteur(pas):
+    if pas < pas_chauffe:
+        return (pas + 1) / pas_chauffe
+    progres = (pas - pas_chauffe) / max(1, pas_total - pas_chauffe)
+    return 0.5 * (1 + math.cos(math.pi * progres))
+
+
+adam = torch.optim.AdamW(entraines, lr=LR, weight_decay=0.0)
+planning = torch.optim.lr_scheduler.LambdaLR(adam, facteur)
+
 random.seed(0)
-for epoque in range(2):
+moteur.train()
+for epoque in range(EPOQUES):
     random.shuffle(paires)
     pertes = []
-    for paire in paires:
+    for i, paire in enumerate(paires, start=1):
         ids, cibles = exemple(paire)
         perte = moteur(input_ids=ids, labels=cibles).loss
-        perte.backward()
-        adam.step()
-        adam.zero_grad()
+        (perte / ACCUMULATION).backward()
         pertes.append(perte.item())
+        if i % ACCUMULATION == 0 or i == len(paires):
+            torch.nn.utils.clip_grad_norm_(entraines, 1.0)
+            adam.step()
+            planning.step()
+            adam.zero_grad()
     print(f"époque {epoque + 1}, perte moyenne {sum(pertes) / len(pertes):.3f}")
 
 for p in entraines:
