@@ -998,5 +998,916 @@
   "type": "explication",
   "demande": "Explique ce que fait date_francaise.\n```python\ndef date_francaise(date_iso):\n    annee, mois, jour = date_iso.split(\"-\")\n    return f\"{jour}/{mois}/{annee}\"\n```",
   "reponse": "La fonction découpe la date sur les tirets, puis la réécrit dans l'ordre jour, mois, année, séparés par des barres obliques."
+ },
+ 
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction est_ouvert(ticket) qui renvoie True si le statut du ticket vaut \"ouvert\".",
+  "reponse": "```python\ndef est_ouvert(ticket):\n    return ticket.get(\"statut\") == \"ouvert\"\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python est_ouvert(ticket), elle renvoie True si le statut du ticket vaut \"ouvert\".",
+  "reponse": "```python\ndef est_ouvert(ticket):\n    return ticket.get(\"statut\") == \"ouvert\"\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python est_ouvert(ticket), elle renvoie True si le statut du ticket vaut \"ouvert\".",
+  "reponse": "```python\ndef est_ouvert(ticket):\n    return ticket.get(\"statut\") == \"ouvert\"\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de est_ouvert.\n```python\ndef est_ouvert(ticket):\n    return ticket.get(\"statut\") == \"ouvert\"\n```",
+  "reponse": "```python\ndef test_ticket_ouvert():\n    assert est_ouvert({\"statut\": \"ouvert\"})\n\ndef test_ticket_ferme():\n    assert not est_ouvert({\"statut\": \"ferme\"})\n\ndef test_sans_statut():\n    assert not est_ouvert({})\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal est_ouvert\n```python\ndef est_ouvert(ticket):\n    return ticket.get(\"statut\") == \"ouvert\"\n```",
+  "reponse": "```python\ndef test_ticket_ouvert():\n    assert est_ouvert({\"statut\": \"ouvert\"})\n\ndef test_ticket_ferme():\n    assert not est_ouvert({\"statut\": \"ferme\"})\n\ndef test_sans_statut():\n    assert not est_ouvert({})\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait est_ouvert.\n```python\ndef est_ouvert(ticket):\n    return ticket.get(\"statut\") == \"ouvert\"\n```",
+  "reponse": "La fonction lit le statut du ticket et renvoie vrai seulement s'il vaut \"ouvert\". Un ticket sans statut n'est pas ouvert."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir est_ouvert.\n```python\ndef est_ouvert(ticket):\n    return ticket.get(\"statut\") == \"ouvert\"\n```",
+  "reponse": "La fonction lit le statut du ticket et renvoie vrai seulement s'il vaut \"ouvert\". Un ticket sans statut n'est pas ouvert."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction rouvrir_ticket(ticket) qui remet le statut du ticket à \"ouvert\" et renvoie le ticket.",
+  "reponse": "```python\ndef rouvrir_ticket(ticket):\n    ticket[\"statut\"] = \"ouvert\"\n    return ticket\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python rouvrir_ticket(ticket), elle remet le statut du ticket à \"ouvert\" et renvoie le ticket.",
+  "reponse": "```python\ndef rouvrir_ticket(ticket):\n    ticket[\"statut\"] = \"ouvert\"\n    return ticket\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python rouvrir_ticket(ticket), elle remet le statut du ticket à \"ouvert\" et renvoie le ticket.",
+  "reponse": "```python\ndef rouvrir_ticket(ticket):\n    ticket[\"statut\"] = \"ouvert\"\n    return ticket\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de rouvrir_ticket.\n```python\ndef rouvrir_ticket(ticket):\n    ticket[\"statut\"] = \"ouvert\"\n    return ticket\n```",
+  "reponse": "```python\ndef test_statut_rouvert():\n    assert rouvrir_ticket({\"statut\": \"ferme\"})[\"statut\"] == \"ouvert\"\n\ndef test_autres_champs_gardes():\n    ticket = rouvrir_ticket({\"statut\": \"ferme\", \"titre\": \"Bug\"})\n    assert ticket[\"titre\"] == \"Bug\"\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal rouvrir_ticket\n```python\ndef rouvrir_ticket(ticket):\n    ticket[\"statut\"] = \"ouvert\"\n    return ticket\n```",
+  "reponse": "```python\ndef test_statut_rouvert():\n    assert rouvrir_ticket({\"statut\": \"ferme\"})[\"statut\"] == \"ouvert\"\n\ndef test_autres_champs_gardes():\n    ticket = rouvrir_ticket({\"statut\": \"ferme\", \"titre\": \"Bug\"})\n    assert ticket[\"titre\"] == \"Bug\"\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait rouvrir_ticket.\n```python\ndef rouvrir_ticket(ticket):\n    ticket[\"statut\"] = \"ouvert\"\n    return ticket\n```",
+  "reponse": "La fonction passe le statut du ticket à \"ouvert\" et renvoie le même ticket. Les autres champs ne changent pas."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir rouvrir_ticket.\n```python\ndef rouvrir_ticket(ticket):\n    ticket[\"statut\"] = \"ouvert\"\n    return ticket\n```",
+  "reponse": "La fonction passe le statut du ticket à \"ouvert\" et renvoie le même ticket. Les autres champs ne changent pas."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction titres(tickets) qui renvoie la liste des titres des tickets.",
+  "reponse": "```python\ndef titres(tickets):\n    return [t[\"titre\"] for t in tickets]\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python titres(tickets), elle renvoie la liste des titres des tickets.",
+  "reponse": "```python\ndef titres(tickets):\n    return [t[\"titre\"] for t in tickets]\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python titres(tickets), elle renvoie la liste des titres des tickets.",
+  "reponse": "```python\ndef titres(tickets):\n    return [t[\"titre\"] for t in tickets]\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de titres.\n```python\ndef titres(tickets):\n    return [t[\"titre\"] for t in tickets]\n```",
+  "reponse": "```python\ndef test_liste_des_titres():\n    assert titres([{\"titre\": \"A\"}, {\"titre\": \"B\"}]) == [\"A\", \"B\"]\n\ndef test_liste_vide():\n    assert titres([]) == []\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal titres\n```python\ndef titres(tickets):\n    return [t[\"titre\"] for t in tickets]\n```",
+  "reponse": "```python\ndef test_liste_des_titres():\n    assert titres([{\"titre\": \"A\"}, {\"titre\": \"B\"}]) == [\"A\", \"B\"]\n\ndef test_liste_vide():\n    assert titres([]) == []\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait titres.\n```python\ndef titres(tickets):\n    return [t[\"titre\"] for t in tickets]\n```",
+  "reponse": "La fonction parcourt les tickets et renvoie leurs titres dans le même ordre. Une liste vide donne une liste vide."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir titres.\n```python\ndef titres(tickets):\n    return [t[\"titre\"] for t in tickets]\n```",
+  "reponse": "La fonction parcourt les tickets et renvoie leurs titres dans le même ordre. Une liste vide donne une liste vide."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction ticket_prioritaire(tickets) qui renvoie le ticket dont la priorité est la plus haute, c'est-à-dire la plus petite valeur, ou None si la liste est vide.",
+  "reponse": "```python\ndef ticket_prioritaire(tickets):\n    if not tickets:\n        return None\n    return min(tickets, key=lambda t: t[\"priorite\"])\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python ticket_prioritaire(tickets), elle renvoie le ticket dont la priorité est la plus haute, c'est-à-dire la plus petite valeur, ou None si la liste est vide.",
+  "reponse": "```python\ndef ticket_prioritaire(tickets):\n    if not tickets:\n        return None\n    return min(tickets, key=lambda t: t[\"priorite\"])\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python ticket_prioritaire(tickets), elle renvoie le ticket dont la priorité est la plus haute, c'est-à-dire la plus petite valeur, ou None si la liste est vide.",
+  "reponse": "```python\ndef ticket_prioritaire(tickets):\n    if not tickets:\n        return None\n    return min(tickets, key=lambda t: t[\"priorite\"])\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de ticket_prioritaire.\n```python\ndef ticket_prioritaire(tickets):\n    if not tickets:\n        return None\n    return min(tickets, key=lambda t: t[\"priorite\"])\n```",
+  "reponse": "```python\ndef test_plus_haute_priorite():\n    tickets = [{\"priorite\": 3}, {\"priorite\": 1}, {\"priorite\": 2}]\n    assert ticket_prioritaire(tickets) == {\"priorite\": 1}\n\ndef test_liste_vide():\n    assert ticket_prioritaire([]) is None\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal ticket_prioritaire\n```python\ndef ticket_prioritaire(tickets):\n    if not tickets:\n        return None\n    return min(tickets, key=lambda t: t[\"priorite\"])\n```",
+  "reponse": "```python\ndef test_plus_haute_priorite():\n    tickets = [{\"priorite\": 3}, {\"priorite\": 1}, {\"priorite\": 2}]\n    assert ticket_prioritaire(tickets) == {\"priorite\": 1}\n\ndef test_liste_vide():\n    assert ticket_prioritaire([]) is None\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait ticket_prioritaire.\n```python\ndef ticket_prioritaire(tickets):\n    if not tickets:\n        return None\n    return min(tickets, key=lambda t: t[\"priorite\"])\n```",
+  "reponse": "La fonction renvoie le ticket qui a la plus petite valeur de priorité, donc le plus urgent. Une liste vide donne None."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir ticket_prioritaire.\n```python\ndef ticket_prioritaire(tickets):\n    if not tickets:\n        return None\n    return min(tickets, key=lambda t: t[\"priorite\"])\n```",
+  "reponse": "La fonction renvoie le ticket qui a la plus petite valeur de priorité, donc le plus urgent. Une liste vide donne None."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction supprimer_ticket(tickets, identifiant) qui renvoie une nouvelle liste sans le ticket dont l'identifiant est donné.",
+  "reponse": "```python\ndef supprimer_ticket(tickets, identifiant):\n    return [t for t in tickets if t[\"id\"] != identifiant]\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python supprimer_ticket(tickets, identifiant), elle renvoie une nouvelle liste sans le ticket dont l'identifiant est donné.",
+  "reponse": "```python\ndef supprimer_ticket(tickets, identifiant):\n    return [t for t in tickets if t[\"id\"] != identifiant]\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python supprimer_ticket(tickets, identifiant), elle renvoie une nouvelle liste sans le ticket dont l'identifiant est donné.",
+  "reponse": "```python\ndef supprimer_ticket(tickets, identifiant):\n    return [t for t in tickets if t[\"id\"] != identifiant]\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de supprimer_ticket.\n```python\ndef supprimer_ticket(tickets, identifiant):\n    return [t for t in tickets if t[\"id\"] != identifiant]\n```",
+  "reponse": "```python\ndef test_ticket_retire():\n    assert supprimer_ticket([{\"id\": 1}, {\"id\": 2}], 1) == [{\"id\": 2}]\n\ndef test_liste_origine_intacte():\n    tickets = [{\"id\": 1}]\n    supprimer_ticket(tickets, 1)\n    assert tickets == [{\"id\": 1}]\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal supprimer_ticket\n```python\ndef supprimer_ticket(tickets, identifiant):\n    return [t for t in tickets if t[\"id\"] != identifiant]\n```",
+  "reponse": "```python\ndef test_ticket_retire():\n    assert supprimer_ticket([{\"id\": 1}, {\"id\": 2}], 1) == [{\"id\": 2}]\n\ndef test_liste_origine_intacte():\n    tickets = [{\"id\": 1}]\n    supprimer_ticket(tickets, 1)\n    assert tickets == [{\"id\": 1}]\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait supprimer_ticket.\n```python\ndef supprimer_ticket(tickets, identifiant):\n    return [t for t in tickets if t[\"id\"] != identifiant]\n```",
+  "reponse": "La fonction construit une nouvelle liste qui garde tous les tickets sauf celui de l'identifiant donné. La liste d'origine n'est pas modifiée."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir supprimer_ticket.\n```python\ndef supprimer_ticket(tickets, identifiant):\n    return [t for t in tickets if t[\"id\"] != identifiant]\n```",
+  "reponse": "La fonction construit une nouvelle liste qui garde tous les tickets sauf celui de l'identifiant donné. La liste d'origine n'est pas modifiée."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction compter_par_statut(tickets) qui renvoie un dictionnaire qui associe chaque statut au nombre de tickets qui l'ont.",
+  "reponse": "```python\ndef compter_par_statut(tickets):\n    comptes = {}\n    for t in tickets:\n        comptes[t[\"statut\"]] = comptes.get(t[\"statut\"], 0) + 1\n    return comptes\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python compter_par_statut(tickets), elle renvoie un dictionnaire qui associe chaque statut au nombre de tickets qui l'ont.",
+  "reponse": "```python\ndef compter_par_statut(tickets):\n    comptes = {}\n    for t in tickets:\n        comptes[t[\"statut\"]] = comptes.get(t[\"statut\"], 0) + 1\n    return comptes\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python compter_par_statut(tickets), elle renvoie un dictionnaire qui associe chaque statut au nombre de tickets qui l'ont.",
+  "reponse": "```python\ndef compter_par_statut(tickets):\n    comptes = {}\n    for t in tickets:\n        comptes[t[\"statut\"]] = comptes.get(t[\"statut\"], 0) + 1\n    return comptes\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de compter_par_statut.\n```python\ndef compter_par_statut(tickets):\n    comptes = {}\n    for t in tickets:\n        comptes[t[\"statut\"]] = comptes.get(t[\"statut\"], 0) + 1\n    return comptes\n```",
+  "reponse": "```python\ndef test_deux_statuts():\n    tickets = [{\"statut\": \"ouvert\"}, {\"statut\": \"ferme\"}, {\"statut\": \"ouvert\"}]\n    assert compter_par_statut(tickets) == {\"ouvert\": 2, \"ferme\": 1}\n\ndef test_liste_vide():\n    assert compter_par_statut([]) == {}\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal compter_par_statut\n```python\ndef compter_par_statut(tickets):\n    comptes = {}\n    for t in tickets:\n        comptes[t[\"statut\"]] = comptes.get(t[\"statut\"], 0) + 1\n    return comptes\n```",
+  "reponse": "```python\ndef test_deux_statuts():\n    tickets = [{\"statut\": \"ouvert\"}, {\"statut\": \"ferme\"}, {\"statut\": \"ouvert\"}]\n    assert compter_par_statut(tickets) == {\"ouvert\": 2, \"ferme\": 1}\n\ndef test_liste_vide():\n    assert compter_par_statut([]) == {}\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait compter_par_statut.\n```python\ndef compter_par_statut(tickets):\n    comptes = {}\n    for t in tickets:\n        comptes[t[\"statut\"]] = comptes.get(t[\"statut\"], 0) + 1\n    return comptes\n```",
+  "reponse": "La fonction parcourt les tickets et ajoute un au compteur de leur statut. Elle renvoie un dictionnaire des statuts rencontrés."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir compter_par_statut.\n```python\ndef compter_par_statut(tickets):\n    comptes = {}\n    for t in tickets:\n        comptes[t[\"statut\"]] = comptes.get(t[\"statut\"], 0) + 1\n    return comptes\n```",
+  "reponse": "La fonction parcourt les tickets et ajoute un au compteur de leur statut. Elle renvoie un dictionnaire des statuts rencontrés."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction moyenne_priorite(tickets) qui renvoie la moyenne des priorités des tickets, ou 0 si la liste est vide.",
+  "reponse": "```python\ndef moyenne_priorite(tickets):\n    if not tickets:\n        return 0\n    return sum(t[\"priorite\"] for t in tickets) / len(tickets)\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python moyenne_priorite(tickets), elle renvoie la moyenne des priorités des tickets, ou 0 si la liste est vide.",
+  "reponse": "```python\ndef moyenne_priorite(tickets):\n    if not tickets:\n        return 0\n    return sum(t[\"priorite\"] for t in tickets) / len(tickets)\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python moyenne_priorite(tickets), elle renvoie la moyenne des priorités des tickets, ou 0 si la liste est vide.",
+  "reponse": "```python\ndef moyenne_priorite(tickets):\n    if not tickets:\n        return 0\n    return sum(t[\"priorite\"] for t in tickets) / len(tickets)\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de moyenne_priorite.\n```python\ndef moyenne_priorite(tickets):\n    if not tickets:\n        return 0\n    return sum(t[\"priorite\"] for t in tickets) / len(tickets)\n```",
+  "reponse": "```python\ndef test_moyenne():\n    assert moyenne_priorite([{\"priorite\": 1}, {\"priorite\": 3}]) == 2\n\ndef test_liste_vide():\n    assert moyenne_priorite([]) == 0\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal moyenne_priorite\n```python\ndef moyenne_priorite(tickets):\n    if not tickets:\n        return 0\n    return sum(t[\"priorite\"] for t in tickets) / len(tickets)\n```",
+  "reponse": "```python\ndef test_moyenne():\n    assert moyenne_priorite([{\"priorite\": 1}, {\"priorite\": 3}]) == 2\n\ndef test_liste_vide():\n    assert moyenne_priorite([]) == 0\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait moyenne_priorite.\n```python\ndef moyenne_priorite(tickets):\n    if not tickets:\n        return 0\n    return sum(t[\"priorite\"] for t in tickets) / len(tickets)\n```",
+  "reponse": "La fonction additionne les priorités et divise par le nombre de tickets. Une liste vide renvoie 0."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir moyenne_priorite.\n```python\ndef moyenne_priorite(tickets):\n    if not tickets:\n        return 0\n    return sum(t[\"priorite\"] for t in tickets) / len(tickets)\n```",
+  "reponse": "La fonction additionne les priorités et divise par le nombre de tickets. Une liste vide renvoie 0."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction tickets_sans_assigne(tickets) qui renvoie la liste des tickets sans personne assignée, c'est-à-dire sans champ \"assigne\" ou avec la valeur None.",
+  "reponse": "```python\ndef tickets_sans_assigne(tickets):\n    return [t for t in tickets if t.get(\"assigne\") is None]\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python tickets_sans_assigne(tickets), elle renvoie la liste des tickets sans personne assignée, c'est-à-dire sans champ \"assigne\" ou avec la valeur None.",
+  "reponse": "```python\ndef tickets_sans_assigne(tickets):\n    return [t for t in tickets if t.get(\"assigne\") is None]\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python tickets_sans_assigne(tickets), elle renvoie la liste des tickets sans personne assignée, c'est-à-dire sans champ \"assigne\" ou avec la valeur None.",
+  "reponse": "```python\ndef tickets_sans_assigne(tickets):\n    return [t for t in tickets if t.get(\"assigne\") is None]\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de tickets_sans_assigne.\n```python\ndef tickets_sans_assigne(tickets):\n    return [t for t in tickets if t.get(\"assigne\") is None]\n```",
+  "reponse": "```python\ndef test_sans_assigne():\n    tickets = [{\"assigne\": \"sara\"}, {\"assigne\": None}, {}]\n    assert tickets_sans_assigne(tickets) == [{\"assigne\": None}, {}]\n\ndef test_tous_assignes():\n    assert tickets_sans_assigne([{\"assigne\": \"omar\"}]) == []\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal tickets_sans_assigne\n```python\ndef tickets_sans_assigne(tickets):\n    return [t for t in tickets if t.get(\"assigne\") is None]\n```",
+  "reponse": "```python\ndef test_sans_assigne():\n    tickets = [{\"assigne\": \"sara\"}, {\"assigne\": None}, {}]\n    assert tickets_sans_assigne(tickets) == [{\"assigne\": None}, {}]\n\ndef test_tous_assignes():\n    assert tickets_sans_assigne([{\"assigne\": \"omar\"}]) == []\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait tickets_sans_assigne.\n```python\ndef tickets_sans_assigne(tickets):\n    return [t for t in tickets if t.get(\"assigne\") is None]\n```",
+  "reponse": "La fonction garde les tickets dont le champ assigne est absent ou vaut None."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir tickets_sans_assigne.\n```python\ndef tickets_sans_assigne(tickets):\n    return [t for t in tickets if t.get(\"assigne\") is None]\n```",
+  "reponse": "La fonction garde les tickets dont le champ assigne est absent ou vaut None."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction pourcentage(partie, total) qui renvoie le pourcentage de partie dans total, arrondi à l'entier, ou 0 si total vaut 0.",
+  "reponse": "```python\ndef pourcentage(partie, total):\n    if total == 0:\n        return 0\n    return round(100 * partie / total)\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python pourcentage(partie, total), elle renvoie le pourcentage de partie dans total, arrondi à l'entier, ou 0 si total vaut 0.",
+  "reponse": "```python\ndef pourcentage(partie, total):\n    if total == 0:\n        return 0\n    return round(100 * partie / total)\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python pourcentage(partie, total), elle renvoie le pourcentage de partie dans total, arrondi à l'entier, ou 0 si total vaut 0.",
+  "reponse": "```python\ndef pourcentage(partie, total):\n    if total == 0:\n        return 0\n    return round(100 * partie / total)\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de pourcentage.\n```python\ndef pourcentage(partie, total):\n    if total == 0:\n        return 0\n    return round(100 * partie / total)\n```",
+  "reponse": "```python\ndef test_moitie():\n    assert pourcentage(1, 2) == 50\n\ndef test_arrondi():\n    assert pourcentage(1, 3) == 33\n\ndef test_total_nul():\n    assert pourcentage(5, 0) == 0\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal pourcentage\n```python\ndef pourcentage(partie, total):\n    if total == 0:\n        return 0\n    return round(100 * partie / total)\n```",
+  "reponse": "```python\ndef test_moitie():\n    assert pourcentage(1, 2) == 50\n\ndef test_arrondi():\n    assert pourcentage(1, 3) == 33\n\ndef test_total_nul():\n    assert pourcentage(5, 0) == 0\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait pourcentage.\n```python\ndef pourcentage(partie, total):\n    if total == 0:\n        return 0\n    return round(100 * partie / total)\n```",
+  "reponse": "La fonction divise la partie par le total, multiplie par 100 et arrondit. Un total nul donne 0 pour éviter une division par zéro."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir pourcentage.\n```python\ndef pourcentage(partie, total):\n    if total == 0:\n        return 0\n    return round(100 * partie / total)\n```",
+  "reponse": "La fonction divise la partie par le total, multiplie par 100 et arrondit. Un total nul donne 0 pour éviter une division par zéro."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction borner(valeur, minimum, maximum) qui renvoie la valeur ramenée dans l'intervalle entre minimum et maximum.",
+  "reponse": "```python\ndef borner(valeur, minimum, maximum):\n    return max(minimum, min(valeur, maximum))\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python borner(valeur, minimum, maximum), elle renvoie la valeur ramenée dans l'intervalle entre minimum et maximum.",
+  "reponse": "```python\ndef borner(valeur, minimum, maximum):\n    return max(minimum, min(valeur, maximum))\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python borner(valeur, minimum, maximum), elle renvoie la valeur ramenée dans l'intervalle entre minimum et maximum.",
+  "reponse": "```python\ndef borner(valeur, minimum, maximum):\n    return max(minimum, min(valeur, maximum))\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de borner.\n```python\ndef borner(valeur, minimum, maximum):\n    return max(minimum, min(valeur, maximum))\n```",
+  "reponse": "```python\ndef test_dans_l_intervalle():\n    assert borner(5, 1, 10) == 5\n\ndef test_sous_le_minimum():\n    assert borner(-3, 0, 10) == 0\n\ndef test_au_dessus_du_maximum():\n    assert borner(42, 0, 10) == 10\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal borner\n```python\ndef borner(valeur, minimum, maximum):\n    return max(minimum, min(valeur, maximum))\n```",
+  "reponse": "```python\ndef test_dans_l_intervalle():\n    assert borner(5, 1, 10) == 5\n\ndef test_sous_le_minimum():\n    assert borner(-3, 0, 10) == 0\n\ndef test_au_dessus_du_maximum():\n    assert borner(42, 0, 10) == 10\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait borner.\n```python\ndef borner(valeur, minimum, maximum):\n    return max(minimum, min(valeur, maximum))\n```",
+  "reponse": "La fonction renvoie la valeur telle quelle si elle est dans l'intervalle, sinon le minimum ou le maximum le plus proche."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir borner.\n```python\ndef borner(valeur, minimum, maximum):\n    return max(minimum, min(valeur, maximum))\n```",
+  "reponse": "La fonction renvoie la valeur telle quelle si elle est dans l'intervalle, sinon le minimum ou le maximum le plus proche."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction est_pair(n) qui renvoie True si l'entier n est pair.",
+  "reponse": "```python\ndef est_pair(n):\n    return n % 2 == 0\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python est_pair(n), elle renvoie True si l'entier n est pair.",
+  "reponse": "```python\ndef est_pair(n):\n    return n % 2 == 0\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python est_pair(n), elle renvoie True si l'entier n est pair.",
+  "reponse": "```python\ndef est_pair(n):\n    return n % 2 == 0\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de est_pair.\n```python\ndef est_pair(n):\n    return n % 2 == 0\n```",
+  "reponse": "```python\ndef test_nombre_pair():\n    assert est_pair(4)\n\ndef test_nombre_impair():\n    assert not est_pair(7)\n\ndef test_zero():\n    assert est_pair(0)\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal est_pair\n```python\ndef est_pair(n):\n    return n % 2 == 0\n```",
+  "reponse": "```python\ndef test_nombre_pair():\n    assert est_pair(4)\n\ndef test_nombre_impair():\n    assert not est_pair(7)\n\ndef test_zero():\n    assert est_pair(0)\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait est_pair.\n```python\ndef est_pair(n):\n    return n % 2 == 0\n```",
+  "reponse": "La fonction teste si le reste de la division de n par 2 vaut 0. Zéro est pair."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir est_pair.\n```python\ndef est_pair(n):\n    return n % 2 == 0\n```",
+  "reponse": "La fonction teste si le reste de la division de n par 2 vaut 0. Zéro est pair."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction inverser_mots(texte) qui renvoie le texte dont l'ordre des mots est inversé.",
+  "reponse": "```python\ndef inverser_mots(texte):\n    return \" \".join(reversed(texte.split()))\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python inverser_mots(texte), elle renvoie le texte dont l'ordre des mots est inversé.",
+  "reponse": "```python\ndef inverser_mots(texte):\n    return \" \".join(reversed(texte.split()))\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python inverser_mots(texte), elle renvoie le texte dont l'ordre des mots est inversé.",
+  "reponse": "```python\ndef inverser_mots(texte):\n    return \" \".join(reversed(texte.split()))\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de inverser_mots.\n```python\ndef inverser_mots(texte):\n    return \" \".join(reversed(texte.split()))\n```",
+  "reponse": "```python\ndef test_phrase():\n    assert inverser_mots(\"le bouton ne répond pas\") == \"pas répond ne bouton le\"\n\ndef test_texte_vide():\n    assert inverser_mots(\"\") == \"\"\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal inverser_mots\n```python\ndef inverser_mots(texte):\n    return \" \".join(reversed(texte.split()))\n```",
+  "reponse": "```python\ndef test_phrase():\n    assert inverser_mots(\"le bouton ne répond pas\") == \"pas répond ne bouton le\"\n\ndef test_texte_vide():\n    assert inverser_mots(\"\") == \"\"\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait inverser_mots.\n```python\ndef inverser_mots(texte):\n    return \" \".join(reversed(texte.split()))\n```",
+  "reponse": "La fonction découpe le texte en mots, les met dans l'ordre inverse et les recolle avec des espaces."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir inverser_mots.\n```python\ndef inverser_mots(texte):\n    return \" \".join(reversed(texte.split()))\n```",
+  "reponse": "La fonction découpe le texte en mots, les met dans l'ordre inverse et les recolle avec des espaces."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction masquer_email(adresse) qui renvoie l'adresse e-mail avec seulement la première lettre avant le @, suivie de trois étoiles.",
+  "reponse": "```python\ndef masquer_email(adresse):\n    local, domaine = adresse.split(\"@\")\n    return local[:1] + \"***@\" + domaine\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python masquer_email(adresse), elle renvoie l'adresse e-mail avec seulement la première lettre avant le @, suivie de trois étoiles.",
+  "reponse": "```python\ndef masquer_email(adresse):\n    local, domaine = adresse.split(\"@\")\n    return local[:1] + \"***@\" + domaine\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python masquer_email(adresse), elle renvoie l'adresse e-mail avec seulement la première lettre avant le @, suivie de trois étoiles.",
+  "reponse": "```python\ndef masquer_email(adresse):\n    local, domaine = adresse.split(\"@\")\n    return local[:1] + \"***@\" + domaine\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de masquer_email.\n```python\ndef masquer_email(adresse):\n    local, domaine = adresse.split(\"@\")\n    return local[:1] + \"***@\" + domaine\n```",
+  "reponse": "```python\ndef test_adresse_masquee():\n    assert masquer_email(\"sara@ilia.ma\") == \"s***@ilia.ma\"\n\ndef test_une_seule_lettre():\n    assert masquer_email(\"o@ilia.ma\") == \"o***@ilia.ma\"\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal masquer_email\n```python\ndef masquer_email(adresse):\n    local, domaine = adresse.split(\"@\")\n    return local[:1] + \"***@\" + domaine\n```",
+  "reponse": "```python\ndef test_adresse_masquee():\n    assert masquer_email(\"sara@ilia.ma\") == \"s***@ilia.ma\"\n\ndef test_une_seule_lettre():\n    assert masquer_email(\"o@ilia.ma\") == \"o***@ilia.ma\"\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait masquer_email.\n```python\ndef masquer_email(adresse):\n    local, domaine = adresse.split(\"@\")\n    return local[:1] + \"***@\" + domaine\n```",
+  "reponse": "La fonction coupe l'adresse sur @, garde la première lettre de la partie locale, ajoute trois étoiles et remet le domaine."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir masquer_email.\n```python\ndef masquer_email(adresse):\n    local, domaine = adresse.split(\"@\")\n    return local[:1] + \"***@\" + domaine\n```",
+  "reponse": "La fonction coupe l'adresse sur @, garde la première lettre de la partie locale, ajoute trois étoiles et remet le domaine."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction creer_slug(titre) qui renvoie le titre en minuscules, avec des tirets à la place des espaces.",
+  "reponse": "```python\ndef creer_slug(titre):\n    return \"-\".join(titre.lower().split())\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python creer_slug(titre), elle renvoie le titre en minuscules, avec des tirets à la place des espaces.",
+  "reponse": "```python\ndef creer_slug(titre):\n    return \"-\".join(titre.lower().split())\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python creer_slug(titre), elle renvoie le titre en minuscules, avec des tirets à la place des espaces.",
+  "reponse": "```python\ndef creer_slug(titre):\n    return \"-\".join(titre.lower().split())\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de creer_slug.\n```python\ndef creer_slug(titre):\n    return \"-\".join(titre.lower().split())\n```",
+  "reponse": "```python\ndef test_slug_simple():\n    assert creer_slug(\"Bug Login Page\") == \"bug-login-page\"\n\ndef test_espaces_en_trop():\n    assert creer_slug(\"  Lenteur  export \") == \"lenteur-export\"\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal creer_slug\n```python\ndef creer_slug(titre):\n    return \"-\".join(titre.lower().split())\n```",
+  "reponse": "```python\ndef test_slug_simple():\n    assert creer_slug(\"Bug Login Page\") == \"bug-login-page\"\n\ndef test_espaces_en_trop():\n    assert creer_slug(\"  Lenteur  export \") == \"lenteur-export\"\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait creer_slug.\n```python\ndef creer_slug(titre):\n    return \"-\".join(titre.lower().split())\n```",
+  "reponse": "La fonction met le titre en minuscules, le découpe sur les espaces et recolle les mots avec des tirets. Les espaces en trop disparaissent."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir creer_slug.\n```python\ndef creer_slug(titre):\n    return \"-\".join(titre.lower().split())\n```",
+  "reponse": "La fonction met le titre en minuscules, le découpe sur les espaces et recolle les mots avec des tirets. Les espaces en trop disparaissent."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction est_week_end(date_iso) qui renvoie True si la date AAAA-MM-JJ tombe un samedi ou un dimanche.",
+  "reponse": "```python\nfrom datetime import date\n\ndef est_week_end(date_iso):\n    return date.fromisoformat(date_iso).weekday() >= 5\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python est_week_end(date_iso), elle renvoie True si la date AAAA-MM-JJ tombe un samedi ou un dimanche.",
+  "reponse": "```python\nfrom datetime import date\n\ndef est_week_end(date_iso):\n    return date.fromisoformat(date_iso).weekday() >= 5\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python est_week_end(date_iso), elle renvoie True si la date AAAA-MM-JJ tombe un samedi ou un dimanche.",
+  "reponse": "```python\nfrom datetime import date\n\ndef est_week_end(date_iso):\n    return date.fromisoformat(date_iso).weekday() >= 5\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de est_week_end.\n```python\nfrom datetime import date\n\ndef est_week_end(date_iso):\n    return date.fromisoformat(date_iso).weekday() >= 5\n```",
+  "reponse": "```python\ndef test_samedi():\n    assert est_week_end(\"2026-11-28\")\n\ndef test_dimanche():\n    assert est_week_end(\"2026-11-29\")\n\ndef test_lundi():\n    assert not est_week_end(\"2026-11-30\")\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal est_week_end\n```python\nfrom datetime import date\n\ndef est_week_end(date_iso):\n    return date.fromisoformat(date_iso).weekday() >= 5\n```",
+  "reponse": "```python\ndef test_samedi():\n    assert est_week_end(\"2026-11-28\")\n\ndef test_dimanche():\n    assert est_week_end(\"2026-11-29\")\n\ndef test_lundi():\n    assert not est_week_end(\"2026-11-30\")\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait est_week_end.\n```python\nfrom datetime import date\n\ndef est_week_end(date_iso):\n    return date.fromisoformat(date_iso).weekday() >= 5\n```",
+  "reponse": "La fonction lit la date et regarde le jour de la semaine, de 0 pour lundi à 6 pour dimanche. Elle renvoie vrai pour 5 et 6."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir est_week_end.\n```python\nfrom datetime import date\n\ndef est_week_end(date_iso):\n    return date.fromisoformat(date_iso).weekday() >= 5\n```",
+  "reponse": "La fonction lit la date et regarde le jour de la semaine, de 0 pour lundi à 6 pour dimanche. Elle renvoie vrai pour 5 et 6."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction ajouter_jours(date_iso, n) qui renvoie la date AAAA-MM-JJ obtenue en ajoutant n jours à la date donnée.",
+  "reponse": "```python\nfrom datetime import date, timedelta\n\ndef ajouter_jours(date_iso, n):\n    return (date.fromisoformat(date_iso) + timedelta(days=n)).isoformat()\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python ajouter_jours(date_iso, n), elle renvoie la date AAAA-MM-JJ obtenue en ajoutant n jours à la date donnée.",
+  "reponse": "```python\nfrom datetime import date, timedelta\n\ndef ajouter_jours(date_iso, n):\n    return (date.fromisoformat(date_iso) + timedelta(days=n)).isoformat()\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python ajouter_jours(date_iso, n), elle renvoie la date AAAA-MM-JJ obtenue en ajoutant n jours à la date donnée.",
+  "reponse": "```python\nfrom datetime import date, timedelta\n\ndef ajouter_jours(date_iso, n):\n    return (date.fromisoformat(date_iso) + timedelta(days=n)).isoformat()\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de ajouter_jours.\n```python\nfrom datetime import date, timedelta\n\ndef ajouter_jours(date_iso, n):\n    return (date.fromisoformat(date_iso) + timedelta(days=n)).isoformat()\n```",
+  "reponse": "```python\ndef test_une_semaine_plus_tard():\n    assert ajouter_jours(\"2026-11-16\", 7) == \"2026-11-23\"\n\ndef test_changement_d_annee():\n    assert ajouter_jours(\"2026-12-30\", 3) == \"2027-01-02\"\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal ajouter_jours\n```python\nfrom datetime import date, timedelta\n\ndef ajouter_jours(date_iso, n):\n    return (date.fromisoformat(date_iso) + timedelta(days=n)).isoformat()\n```",
+  "reponse": "```python\ndef test_une_semaine_plus_tard():\n    assert ajouter_jours(\"2026-11-16\", 7) == \"2026-11-23\"\n\ndef test_changement_d_annee():\n    assert ajouter_jours(\"2026-12-30\", 3) == \"2027-01-02\"\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait ajouter_jours.\n```python\nfrom datetime import date, timedelta\n\ndef ajouter_jours(date_iso, n):\n    return (date.fromisoformat(date_iso) + timedelta(days=n)).isoformat()\n```",
+  "reponse": "La fonction lit la date, lui ajoute n jours et la réécrit au format AAAA-MM-JJ. Le changement de mois ou d'année est géré."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir ajouter_jours.\n```python\nfrom datetime import date, timedelta\n\ndef ajouter_jours(date_iso, n):\n    return (date.fromisoformat(date_iso) + timedelta(days=n)).isoformat()\n```",
+  "reponse": "La fonction lit la date, lui ajoute n jours et la réécrit au format AAAA-MM-JJ. Le changement de mois ou d'année est géré."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction version_valide(version) qui renvoie True si la version est de la forme X.Y.Z avec trois entiers.",
+  "reponse": "```python\ndef version_valide(version):\n    parties = version.split(\".\")\n    return len(parties) == 3 and all(p.isdigit() for p in parties)\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python version_valide(version), elle renvoie True si la version est de la forme X.Y.Z avec trois entiers.",
+  "reponse": "```python\ndef version_valide(version):\n    parties = version.split(\".\")\n    return len(parties) == 3 and all(p.isdigit() for p in parties)\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python version_valide(version), elle renvoie True si la version est de la forme X.Y.Z avec trois entiers.",
+  "reponse": "```python\ndef version_valide(version):\n    parties = version.split(\".\")\n    return len(parties) == 3 and all(p.isdigit() for p in parties)\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de version_valide.\n```python\ndef version_valide(version):\n    parties = version.split(\".\")\n    return len(parties) == 3 and all(p.isdigit() for p in parties)\n```",
+  "reponse": "```python\ndef test_version_correcte():\n    assert version_valide(\"1.4.2\")\n\ndef test_deux_morceaux():\n    assert not version_valide(\"1.4\")\n\ndef test_morceau_non_numerique():\n    assert not version_valide(\"1.x.2\")\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal version_valide\n```python\ndef version_valide(version):\n    parties = version.split(\".\")\n    return len(parties) == 3 and all(p.isdigit() for p in parties)\n```",
+  "reponse": "```python\ndef test_version_correcte():\n    assert version_valide(\"1.4.2\")\n\ndef test_deux_morceaux():\n    assert not version_valide(\"1.4\")\n\ndef test_morceau_non_numerique():\n    assert not version_valide(\"1.x.2\")\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait version_valide.\n```python\ndef version_valide(version):\n    parties = version.split(\".\")\n    return len(parties) == 3 and all(p.isdigit() for p in parties)\n```",
+  "reponse": "La fonction coupe la version sur les points et vérifie qu'il y a exactement trois morceaux, tous faits de chiffres."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir version_valide.\n```python\ndef version_valide(version):\n    parties = version.split(\".\")\n    return len(parties) == 3 and all(p.isdigit() for p in parties)\n```",
+  "reponse": "La fonction coupe la version sur les points et vérifie qu'il y a exactement trois morceaux, tous faits de chiffres."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction compter_voyelles(texte) qui renvoie le nombre de voyelles a, e, i, o ou u d'un texte, sans tenir compte des majuscules.",
+  "reponse": "```python\ndef compter_voyelles(texte):\n    return sum(1 for c in texte.lower() if c in \"aeiou\")\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python compter_voyelles(texte), elle renvoie le nombre de voyelles a, e, i, o ou u d'un texte, sans tenir compte des majuscules.",
+  "reponse": "```python\ndef compter_voyelles(texte):\n    return sum(1 for c in texte.lower() if c in \"aeiou\")\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python compter_voyelles(texte), elle renvoie le nombre de voyelles a, e, i, o ou u d'un texte, sans tenir compte des majuscules.",
+  "reponse": "```python\ndef compter_voyelles(texte):\n    return sum(1 for c in texte.lower() if c in \"aeiou\")\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de compter_voyelles.\n```python\ndef compter_voyelles(texte):\n    return sum(1 for c in texte.lower() if c in \"aeiou\")\n```",
+  "reponse": "```python\ndef test_texte_avec_voyelles():\n    assert compter_voyelles(\"Bug Login\") == 3\n\ndef test_sans_voyelle():\n    assert compter_voyelles(\"xyz\") == 0\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal compter_voyelles\n```python\ndef compter_voyelles(texte):\n    return sum(1 for c in texte.lower() if c in \"aeiou\")\n```",
+  "reponse": "```python\ndef test_texte_avec_voyelles():\n    assert compter_voyelles(\"Bug Login\") == 3\n\ndef test_sans_voyelle():\n    assert compter_voyelles(\"xyz\") == 0\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait compter_voyelles.\n```python\ndef compter_voyelles(texte):\n    return sum(1 for c in texte.lower() if c in \"aeiou\")\n```",
+  "reponse": "La fonction met le texte en minuscules et compte les lettres a, e, i, o et u."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir compter_voyelles.\n```python\ndef compter_voyelles(texte):\n    return sum(1 for c in texte.lower() if c in \"aeiou\")\n```",
+  "reponse": "La fonction met le texte en minuscules et compte les lettres a, e, i, o et u."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction fusionner_tickets(a, b) qui renvoie la liste a suivie des tickets de b dont l'identifiant n'est pas déjà dans a.",
+  "reponse": "```python\ndef fusionner_tickets(a, b):\n    ids = {t[\"id\"] for t in a}\n    return a + [t for t in b if t[\"id\"] not in ids]\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python fusionner_tickets(a, b), elle renvoie la liste a suivie des tickets de b dont l'identifiant n'est pas déjà dans a.",
+  "reponse": "```python\ndef fusionner_tickets(a, b):\n    ids = {t[\"id\"] for t in a}\n    return a + [t for t in b if t[\"id\"] not in ids]\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python fusionner_tickets(a, b), elle renvoie la liste a suivie des tickets de b dont l'identifiant n'est pas déjà dans a.",
+  "reponse": "```python\ndef fusionner_tickets(a, b):\n    ids = {t[\"id\"] for t in a}\n    return a + [t for t in b if t[\"id\"] not in ids]\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de fusionner_tickets.\n```python\ndef fusionner_tickets(a, b):\n    ids = {t[\"id\"] for t in a}\n    return a + [t for t in b if t[\"id\"] not in ids]\n```",
+  "reponse": "```python\ndef test_sans_doublon_d_identifiant():\n    a = [{\"id\": 1}, {\"id\": 2}]\n    b = [{\"id\": 2}, {\"id\": 3}]\n    assert fusionner_tickets(a, b) == [{\"id\": 1}, {\"id\": 2}, {\"id\": 3}]\n\ndef test_premiere_liste_vide():\n    assert fusionner_tickets([], [{\"id\": 1}]) == [{\"id\": 1}]\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal fusionner_tickets\n```python\ndef fusionner_tickets(a, b):\n    ids = {t[\"id\"] for t in a}\n    return a + [t for t in b if t[\"id\"] not in ids]\n```",
+  "reponse": "```python\ndef test_sans_doublon_d_identifiant():\n    a = [{\"id\": 1}, {\"id\": 2}]\n    b = [{\"id\": 2}, {\"id\": 3}]\n    assert fusionner_tickets(a, b) == [{\"id\": 1}, {\"id\": 2}, {\"id\": 3}]\n\ndef test_premiere_liste_vide():\n    assert fusionner_tickets([], [{\"id\": 1}]) == [{\"id\": 1}]\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait fusionner_tickets.\n```python\ndef fusionner_tickets(a, b):\n    ids = {t[\"id\"] for t in a}\n    return a + [t for t in b if t[\"id\"] not in ids]\n```",
+  "reponse": "La fonction garde tous les tickets de a, puis ajoute ceux de b dont l'identifiant est nouveau. Aucun identifiant n'apparaît deux fois."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir fusionner_tickets.\n```python\ndef fusionner_tickets(a, b):\n    ids = {t[\"id\"] for t in a}\n    return a + [t for t in b if t[\"id\"] not in ids]\n```",
+  "reponse": "La fonction garde tous les tickets de a, puis ajoute ceux de b dont l'identifiant est nouveau. Aucun identifiant n'apparaît deux fois."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction ticket_complet(ticket) qui renvoie True si le ticket contient un titre non vide, une priorité et un statut.",
+  "reponse": "```python\ndef ticket_complet(ticket):\n    return bool(ticket.get(\"titre\")) and \"priorite\" in ticket and \"statut\" in ticket\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python ticket_complet(ticket), elle renvoie True si le ticket contient un titre non vide, une priorité et un statut.",
+  "reponse": "```python\ndef ticket_complet(ticket):\n    return bool(ticket.get(\"titre\")) and \"priorite\" in ticket and \"statut\" in ticket\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python ticket_complet(ticket), elle renvoie True si le ticket contient un titre non vide, une priorité et un statut.",
+  "reponse": "```python\ndef ticket_complet(ticket):\n    return bool(ticket.get(\"titre\")) and \"priorite\" in ticket and \"statut\" in ticket\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de ticket_complet.\n```python\ndef ticket_complet(ticket):\n    return bool(ticket.get(\"titre\")) and \"priorite\" in ticket and \"statut\" in ticket\n```",
+  "reponse": "```python\ndef test_ticket_complet():\n    assert ticket_complet({\"titre\": \"Bug\", \"priorite\": 1, \"statut\": \"ouvert\"})\n\ndef test_titre_vide():\n    assert not ticket_complet({\"titre\": \"\", \"priorite\": 1, \"statut\": \"ouvert\"})\n\ndef test_statut_manquant():\n    assert not ticket_complet({\"titre\": \"Bug\", \"priorite\": 1})\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal ticket_complet\n```python\ndef ticket_complet(ticket):\n    return bool(ticket.get(\"titre\")) and \"priorite\" in ticket and \"statut\" in ticket\n```",
+  "reponse": "```python\ndef test_ticket_complet():\n    assert ticket_complet({\"titre\": \"Bug\", \"priorite\": 1, \"statut\": \"ouvert\"})\n\ndef test_titre_vide():\n    assert not ticket_complet({\"titre\": \"\", \"priorite\": 1, \"statut\": \"ouvert\"})\n\ndef test_statut_manquant():\n    assert not ticket_complet({\"titre\": \"Bug\", \"priorite\": 1})\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait ticket_complet.\n```python\ndef ticket_complet(ticket):\n    return bool(ticket.get(\"titre\")) and \"priorite\" in ticket and \"statut\" in ticket\n```",
+  "reponse": "La fonction vérifie que le titre n'est pas vide et que la priorité et le statut sont présents."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir ticket_complet.\n```python\ndef ticket_complet(ticket):\n    return bool(ticket.get(\"titre\")) and \"priorite\" in ticket and \"statut\" in ticket\n```",
+  "reponse": "La fonction vérifie que le titre n'est pas vide et que la priorité et le statut sont présents."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction derniers(tickets, n) qui renvoie les n derniers tickets de la liste, ou une liste vide si n vaut 0.",
+  "reponse": "```python\ndef derniers(tickets, n):\n    if n <= 0:\n        return []\n    return tickets[-n:]\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python derniers(tickets, n), elle renvoie les n derniers tickets de la liste, ou une liste vide si n vaut 0.",
+  "reponse": "```python\ndef derniers(tickets, n):\n    if n <= 0:\n        return []\n    return tickets[-n:]\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python derniers(tickets, n), elle renvoie les n derniers tickets de la liste, ou une liste vide si n vaut 0.",
+  "reponse": "```python\ndef derniers(tickets, n):\n    if n <= 0:\n        return []\n    return tickets[-n:]\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de derniers.\n```python\ndef derniers(tickets, n):\n    if n <= 0:\n        return []\n    return tickets[-n:]\n```",
+  "reponse": "```python\ndef test_deux_derniers():\n    tickets = [{\"id\": 1}, {\"id\": 2}, {\"id\": 3}]\n    assert derniers(tickets, 2) == [{\"id\": 2}, {\"id\": 3}]\n\ndef test_n_nul():\n    assert derniers([{\"id\": 1}], 0) == []\n\ndef test_n_trop_grand():\n    assert derniers([{\"id\": 1}], 5) == [{\"id\": 1}]\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal derniers\n```python\ndef derniers(tickets, n):\n    if n <= 0:\n        return []\n    return tickets[-n:]\n```",
+  "reponse": "```python\ndef test_deux_derniers():\n    tickets = [{\"id\": 1}, {\"id\": 2}, {\"id\": 3}]\n    assert derniers(tickets, 2) == [{\"id\": 2}, {\"id\": 3}]\n\ndef test_n_nul():\n    assert derniers([{\"id\": 1}], 0) == []\n\ndef test_n_trop_grand():\n    assert derniers([{\"id\": 1}], 5) == [{\"id\": 1}]\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait derniers.\n```python\ndef derniers(tickets, n):\n    if n <= 0:\n        return []\n    return tickets[-n:]\n```",
+  "reponse": "La fonction renvoie la fin de la liste, de longueur n. Si n vaut 0 elle renvoie une liste vide, et si n dépasse la taille elle renvoie toute la liste."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir derniers.\n```python\ndef derniers(tickets, n):\n    if n <= 0:\n        return []\n    return tickets[-n:]\n```",
+  "reponse": "La fonction renvoie la fin de la liste, de longueur n. Si n vaut 0 elle renvoie une liste vide, et si n dépasse la taille elle renvoie toute la liste."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction ids_ouverts(tickets) qui renvoie la liste des identifiants des tickets ouverts.",
+  "reponse": "```python\ndef ids_ouverts(tickets):\n    return [t[\"id\"] for t in tickets if t[\"statut\"] == \"ouvert\"]\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python ids_ouverts(tickets), elle renvoie la liste des identifiants des tickets ouverts.",
+  "reponse": "```python\ndef ids_ouverts(tickets):\n    return [t[\"id\"] for t in tickets if t[\"statut\"] == \"ouvert\"]\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python ids_ouverts(tickets), elle renvoie la liste des identifiants des tickets ouverts.",
+  "reponse": "```python\ndef ids_ouverts(tickets):\n    return [t[\"id\"] for t in tickets if t[\"statut\"] == \"ouvert\"]\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de ids_ouverts.\n```python\ndef ids_ouverts(tickets):\n    return [t[\"id\"] for t in tickets if t[\"statut\"] == \"ouvert\"]\n```",
+  "reponse": "```python\ndef test_seuls_les_ouverts():\n    tickets = [\n        {\"id\": 1, \"statut\": \"ouvert\"},\n        {\"id\": 2, \"statut\": \"ferme\"},\n        {\"id\": 3, \"statut\": \"ouvert\"},\n    ]\n    assert ids_ouverts(tickets) == [1, 3]\n\ndef test_liste_vide():\n    assert ids_ouverts([]) == []\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal ids_ouverts\n```python\ndef ids_ouverts(tickets):\n    return [t[\"id\"] for t in tickets if t[\"statut\"] == \"ouvert\"]\n```",
+  "reponse": "```python\ndef test_seuls_les_ouverts():\n    tickets = [\n        {\"id\": 1, \"statut\": \"ouvert\"},\n        {\"id\": 2, \"statut\": \"ferme\"},\n        {\"id\": 3, \"statut\": \"ouvert\"},\n    ]\n    assert ids_ouverts(tickets) == [1, 3]\n\ndef test_liste_vide():\n    assert ids_ouverts([]) == []\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait ids_ouverts.\n```python\ndef ids_ouverts(tickets):\n    return [t[\"id\"] for t in tickets if t[\"statut\"] == \"ouvert\"]\n```",
+  "reponse": "La fonction garde les tickets dont le statut est \"ouvert\" et renvoie seulement leurs identifiants."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir ids_ouverts.\n```python\ndef ids_ouverts(tickets):\n    return [t[\"id\"] for t in tickets if t[\"statut\"] == \"ouvert\"]\n```",
+  "reponse": "La fonction garde les tickets dont le statut est \"ouvert\" et renvoie seulement leurs identifiants."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction priorite_depuis_libelle(libelle) qui renvoie la priorité 1, 2 ou 3 qui correspond au libellé \"haute\", \"moyenne\" ou \"basse\".",
+  "reponse": "```python\ndef priorite_depuis_libelle(libelle):\n    return {\"haute\": 1, \"moyenne\": 2, \"basse\": 3}[libelle]\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python priorite_depuis_libelle(libelle), elle renvoie la priorité 1, 2 ou 3 qui correspond au libellé \"haute\", \"moyenne\" ou \"basse\".",
+  "reponse": "```python\ndef priorite_depuis_libelle(libelle):\n    return {\"haute\": 1, \"moyenne\": 2, \"basse\": 3}[libelle]\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python priorite_depuis_libelle(libelle), elle renvoie la priorité 1, 2 ou 3 qui correspond au libellé \"haute\", \"moyenne\" ou \"basse\".",
+  "reponse": "```python\ndef priorite_depuis_libelle(libelle):\n    return {\"haute\": 1, \"moyenne\": 2, \"basse\": 3}[libelle]\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de priorite_depuis_libelle.\n```python\ndef priorite_depuis_libelle(libelle):\n    return {\"haute\": 1, \"moyenne\": 2, \"basse\": 3}[libelle]\n```",
+  "reponse": "```python\ndef test_trois_libelles():\n    assert [priorite_depuis_libelle(l) for l in (\"haute\", \"moyenne\", \"basse\")] == [1, 2, 3]\n\ndef test_libelle_inconnu():\n    import pytest\n    with pytest.raises(KeyError):\n        priorite_depuis_libelle(\"urgente\")\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal priorite_depuis_libelle\n```python\ndef priorite_depuis_libelle(libelle):\n    return {\"haute\": 1, \"moyenne\": 2, \"basse\": 3}[libelle]\n```",
+  "reponse": "```python\ndef test_trois_libelles():\n    assert [priorite_depuis_libelle(l) for l in (\"haute\", \"moyenne\", \"basse\")] == [1, 2, 3]\n\ndef test_libelle_inconnu():\n    import pytest\n    with pytest.raises(KeyError):\n        priorite_depuis_libelle(\"urgente\")\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait priorite_depuis_libelle.\n```python\ndef priorite_depuis_libelle(libelle):\n    return {\"haute\": 1, \"moyenne\": 2, \"basse\": 3}[libelle]\n```",
+  "reponse": "La fonction traduit le libellé en nombre grâce à un dictionnaire. Un libellé inconnu lève une erreur KeyError."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir priorite_depuis_libelle.\n```python\ndef priorite_depuis_libelle(libelle):\n    return {\"haute\": 1, \"moyenne\": 2, \"basse\": 3}[libelle]\n```",
+  "reponse": "La fonction traduit le libellé en nombre grâce à un dictionnaire. Un libellé inconnu lève une erreur KeyError."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction est_bissextile(annee) qui renvoie True si l'année est bissextile.",
+  "reponse": "```python\ndef est_bissextile(annee):\n    return annee % 4 == 0 and (annee % 100 != 0 or annee % 400 == 0)\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python est_bissextile(annee), elle renvoie True si l'année est bissextile.",
+  "reponse": "```python\ndef est_bissextile(annee):\n    return annee % 4 == 0 and (annee % 100 != 0 or annee % 400 == 0)\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python est_bissextile(annee), elle renvoie True si l'année est bissextile.",
+  "reponse": "```python\ndef est_bissextile(annee):\n    return annee % 4 == 0 and (annee % 100 != 0 or annee % 400 == 0)\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de est_bissextile.\n```python\ndef est_bissextile(annee):\n    return annee % 4 == 0 and (annee % 100 != 0 or annee % 400 == 0)\n```",
+  "reponse": "```python\ndef test_annee_bissextile():\n    assert est_bissextile(2024)\n\ndef test_siecle_non_bissextile():\n    assert not est_bissextile(1900)\n\ndef test_siecle_bissextile():\n    assert est_bissextile(2000)\n\ndef test_annee_ordinaire():\n    assert not est_bissextile(2026)\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal est_bissextile\n```python\ndef est_bissextile(annee):\n    return annee % 4 == 0 and (annee % 100 != 0 or annee % 400 == 0)\n```",
+  "reponse": "```python\ndef test_annee_bissextile():\n    assert est_bissextile(2024)\n\ndef test_siecle_non_bissextile():\n    assert not est_bissextile(1900)\n\ndef test_siecle_bissextile():\n    assert est_bissextile(2000)\n\ndef test_annee_ordinaire():\n    assert not est_bissextile(2026)\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait est_bissextile.\n```python\ndef est_bissextile(annee):\n    return annee % 4 == 0 and (annee % 100 != 0 or annee % 400 == 0)\n```",
+  "reponse": "La fonction accepte les multiples de 4, sauf les multiples de 100 qui ne sont pas des multiples de 400."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir est_bissextile.\n```python\ndef est_bissextile(annee):\n    return annee % 4 == 0 and (annee % 100 != 0 or annee % 400 == 0)\n```",
+  "reponse": "La fonction accepte les multiples de 4, sauf les multiples de 100 qui ne sont pas des multiples de 400."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction capitaliser_mots(texte) qui renvoie le texte avec la première lettre de chaque mot en majuscule et le reste en minuscules.",
+  "reponse": "```python\ndef capitaliser_mots(texte):\n    return \" \".join(m.capitalize() for m in texte.split())\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python capitaliser_mots(texte), elle renvoie le texte avec la première lettre de chaque mot en majuscule et le reste en minuscules.",
+  "reponse": "```python\ndef capitaliser_mots(texte):\n    return \" \".join(m.capitalize() for m in texte.split())\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python capitaliser_mots(texte), elle renvoie le texte avec la première lettre de chaque mot en majuscule et le reste en minuscules.",
+  "reponse": "```python\ndef capitaliser_mots(texte):\n    return \" \".join(m.capitalize() for m in texte.split())\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de capitaliser_mots.\n```python\ndef capitaliser_mots(texte):\n    return \" \".join(m.capitalize() for m in texte.split())\n```",
+  "reponse": "```python\ndef test_trois_mots():\n    assert capitaliser_mots(\"bug LOGIN page\") == \"Bug Login Page\"\n\ndef test_texte_vide():\n    assert capitaliser_mots(\"\") == \"\"\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal capitaliser_mots\n```python\ndef capitaliser_mots(texte):\n    return \" \".join(m.capitalize() for m in texte.split())\n```",
+  "reponse": "```python\ndef test_trois_mots():\n    assert capitaliser_mots(\"bug LOGIN page\") == \"Bug Login Page\"\n\ndef test_texte_vide():\n    assert capitaliser_mots(\"\") == \"\"\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait capitaliser_mots.\n```python\ndef capitaliser_mots(texte):\n    return \" \".join(m.capitalize() for m in texte.split())\n```",
+  "reponse": "La fonction découpe le texte en mots, met chaque mot avec une majuscule initiale et des minuscules ensuite, puis les recolle."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir capitaliser_mots.\n```python\ndef capitaliser_mots(texte):\n    return \" \".join(m.capitalize() for m in texte.split())\n```",
+  "reponse": "La fonction découpe le texte en mots, met chaque mot avec une majuscule initiale et des minuscules ensuite, puis les recolle."
+ },
+ {
+  "type": "fonction",
+  "demande": "Écris la fonction jours_restants(echeance, aujourd_hui) qui renvoie le nombre de jours entre la date du jour et l'échéance au format AAAA-MM-JJ, ou 0 si l'échéance est passée.",
+  "reponse": "```python\nfrom datetime import date\n\ndef jours_restants(echeance, aujourd_hui):\n    ecart = (date.fromisoformat(echeance) - date.fromisoformat(aujourd_hui)).days\n    return max(ecart, 0)\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "Code la fonction Python jours_restants(echeance, aujourd_hui), elle renvoie le nombre de jours entre la date du jour et l'échéance au format AAAA-MM-JJ, ou 0 si l'échéance est passée.",
+  "reponse": "```python\nfrom datetime import date\n\ndef jours_restants(echeance, aujourd_hui):\n    ecart = (date.fromisoformat(echeance) - date.fromisoformat(aujourd_hui)).days\n    return max(ecart, 0)\n```"
+ },
+ {
+  "type": "fonction",
+  "demande": "ktb liya la fonction Python jours_restants(echeance, aujourd_hui), elle renvoie le nombre de jours entre la date du jour et l'échéance au format AAAA-MM-JJ, ou 0 si l'échéance est passée.",
+  "reponse": "```python\nfrom datetime import date\n\ndef jours_restants(echeance, aujourd_hui):\n    ecart = (date.fromisoformat(echeance) - date.fromisoformat(aujourd_hui)).days\n    return max(ecart, 0)\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "Écris les tests de jours_restants.\n```python\nfrom datetime import date\n\ndef jours_restants(echeance, aujourd_hui):\n    ecart = (date.fromisoformat(echeance) - date.fromisoformat(aujourd_hui)).days\n    return max(ecart, 0)\n```",
+  "reponse": "```python\ndef test_echeance_future():\n    assert jours_restants(\"2026-11-20\", \"2026-11-16\") == 4\n\ndef test_echeance_passee():\n    assert jours_restants(\"2026-11-10\", \"2026-11-16\") == 0\n```"
+ },
+ {
+  "type": "tests",
+  "demande": "ktb liya les tests dyal jours_restants\n```python\nfrom datetime import date\n\ndef jours_restants(echeance, aujourd_hui):\n    ecart = (date.fromisoformat(echeance) - date.fromisoformat(aujourd_hui)).days\n    return max(ecart, 0)\n```",
+  "reponse": "```python\ndef test_echeance_future():\n    assert jours_restants(\"2026-11-20\", \"2026-11-16\") == 4\n\ndef test_echeance_passee():\n    assert jours_restants(\"2026-11-10\", \"2026-11-16\") == 0\n```"
+ },
+ {
+  "type": "explication",
+  "demande": "Explique ce que fait jours_restants.\n```python\nfrom datetime import date\n\ndef jours_restants(echeance, aujourd_hui):\n    ecart = (date.fromisoformat(echeance) - date.fromisoformat(aujourd_hui)).days\n    return max(ecart, 0)\n```",
+  "reponse": "La fonction calcule l'écart en jours entre l'échéance et la date du jour. Si l'échéance est passée, elle renvoie 0 au lieu d'un nombre négatif."
+ },
+ {
+  "type": "explication",
+  "demande": "chrh liya ach katdir jours_restants.\n```python\nfrom datetime import date\n\ndef jours_restants(echeance, aujourd_hui):\n    ecart = (date.fromisoformat(echeance) - date.fromisoformat(aujourd_hui)).days\n    return max(ecart, 0)\n```",
+  "reponse": "La fonction calcule l'écart en jours entre l'échéance et la date du jour. Si l'échéance est passée, elle renvoie 0 au lieu d'un nombre négatif."
  }
 ]
