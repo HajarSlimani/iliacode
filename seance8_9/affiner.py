@@ -13,7 +13,7 @@ MOTEUR, SORTIE = sys.argv[1], sys.argv[2]
 RANG = 16
 ALPHA = 32            # 2 x RANG
 DROPOUT = 0.05
-EPOQUES = 3
+EPOQUES = 4
 LR = 2e-4
 ACCUMULATION = 4      # 4 paires par pas d'Adam
 FICHIERS = ["paires.json"]
@@ -28,7 +28,7 @@ config = LoraConfig(
     r=RANG,
     lora_alpha=ALPHA,
     lora_dropout=DROPOUT,
-    target_modules=["q_proj", "v_proj", "o_proj"],
+    target_modules=["q_proj", "v_proj"],
     task_type="CAUSAL_LM",
 )
 moteur = get_peft_model(moteur, config)
